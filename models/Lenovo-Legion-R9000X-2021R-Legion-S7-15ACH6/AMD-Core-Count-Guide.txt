@@ -1,0 +1,55 @@
+====================================================================
+            AMD CPU Core Count & config.plist Selection Guide
+====================================================================
+
+[ Why you need to choose a config ]
+
+On AMD systems, macOS needs the CPU's physical core count written
+into config.plist. If it does not match your CPU, the system will
+hang during boot and never reach the desktop.
+OpenCore only reads the file named config.plist in EFI/OC, so check
+your CPU's core count first, then use the matching config.
+
+--------------------------------------------------------------------
+
+[ Configs included in this EFI ]
+
+  config.plist        8 cores (default)
+  config-4c.plist     4 cores
+  config-6c.plist     6 cores
+
+Apart from the core count, these files are identical.
+
+--------------------------------------------------------------------
+
+[ How to check your physical core count ]
+
+• Windows: Task Manager → Performance → CPU, read "Cores"
+  (NOT "Logical processors").
+• Or use CPU-Z ("Cores"), or look up your model on AMD's website
+  ("# of CPU Cores").
+• Example: Ryzen 5 5600H has 6 cores / 12 threads → use 6 cores.
+           Ryzen 7 5800H has 8 cores / 16 threads → use 8 cores.
+
+--------------------------------------------------------------------
+
+[ How to switch ]
+
+1. Open the EFI/OC folder.
+2. Rename the current config.plist to config-8c.plist (keep it as a backup).
+3. Rename the file matching your core count to config.plist.
+   Example for a 4-core CPU: config-4c.plist → config.plist
+4. Save and reboot.
+
+Note: switch BEFORE installing macOS, on both the USB installer's EFI
+and the EFI on your internal drive.
+
+--------------------------------------------------------------------
+
+[ FAQ ]
+
+• Count physical cores only, never threads.
+• If your core count is not listed above, this model does not have a
+  matching config yet.
+
+====================================================================

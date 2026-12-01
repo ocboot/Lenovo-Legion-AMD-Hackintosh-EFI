@@ -1,0 +1,149 @@
+name: Build & Publish EFI Releases
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'models/**'
+      - '_common/**'
+      - '.github/workflows/release.yml'
+  workflow_dispatch:
+    inputs:
+      target_slug:
+        description: 'Optional model slug to rebuild (leave empty for all)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.repository }}
+  cancel-in-progress: true
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Ensure 7z is installed
+        run: |
+          if ! command -v 7z >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq p7zip-full
+          fi
+
+      - name: Build and publish model 7z releases
+        env:
+          GH_TOKEN: ${{ secrets.OCBOOT_RELEASE_TOKEN || github.token }}
+          INPUT_SLUG: ${{ github.event.inputs.target_slug }}
+        run: |
+          python3 - << 'PY'
+          import json, os, shutil, subprocess, time
+          from pathlib import Path
+
+          meta = json.loads(Path("repo.json").read_text(encoding="utf-8"))
+          models = meta["models"]
+
+          changed_dirs = set()
+          event_name = os.environ.get("GITHUB_EVENT_NAME", "")
+          input_slug = (os.environ.get("INPUT_SLUG") or "").strip()
+
+          if event_name == "workflow_dispatch":
+              if input_slug and input_slug != "all":
+                  targets = [m for m in models if m["slug"] == input_slug]
+              else:
+                  targets = models
+          else:
+              before = subprocess.run(["git", "rev-parse", "--verify", "HEAD~1"], capture_output=True, text=True)
+              if before.returncode != 0:
+                  targets = models
+              else:
+                  diff = subprocess.check_output(["git", "diff", "--name-only", "HEAD~1", "HEAD"], text=True).splitlines()
+                  if any(p.startswith("_common/") or p == ".github/workflows/release.yml" for p in diff):
+                      targets = models
+                  else:
+                      for p in diff:
+                          if p.startswith("models/"):
+                              parts = p.split("/")
+                              if len(parts) >= 2:
+                                  changed_dirs.add(parts[1])
+                      targets = [m for m in models if m["folder"] in changed_dirs]
+
+          print(f"Models to package & release: {len(targets)} / {len(models)}")
+          if not targets:
+              print("No models changed; skipping release upload.")
+              raise SystemExit(0)
+
+          Path("_dist").mkdir(exist_ok=True)
+          archive_paths = []
+          for m in targets:
+              slug = m["slug"]
+              folder = m["folder"]
+              archive_name = f"{folder}-EFI.7z"
+              stage = Path("_dist") / slug
+              if stage.exists():
+                  shutil.rmtree(stage)
+              shutil.copytree(Path("models") / folder, stage)
+              if Path("_common").is_dir():
+                  for item in Path("_common").iterdir():
+                      dst = stage / item.name
+                      if item.is_dir():
+                          shutil.copytree(item, dst, dirs_exist_ok=True)
+                      else:
+                          shutil.copy2(item, dst)
+              arc_path = Path("_dist") / archive_name
+              if arc_path.exists():
+                  arc_path.unlink()
+              subprocess.run(
+                  ["7z", "a", "-t7z", "-mx=9", "-ms=on", str(arc_path.resolve()), "."],
+                  cwd=str(stage),
+                  check=True,
+                  stdout=subprocess.DEVNULL,
+              )
+              archive_paths.append(str(arc_path))
+              sz_mb = arc_path.stat().st_size / (1024 * 1024)
+              print(f"Packaged: {archive_name} ({sz_mb:.1f} MiB)")
+
+          display_name = meta.get("display_name") or meta["repo"].removesuffix("-Hackintosh-EFI").replace("-", " ")
+          repo_full = f"{meta['org']}/{meta['repo']}"
+          notes_lines = [
+              f"OpenCore **1.0.8** EFI configurations for **{display_name}** ({len(models)} models).",
+              "",
+              "| Model | Archive | Download |",
+              "|---|---|---|",
+          ]
+          for m in models:
+              aname = f"{m['folder']}-EFI.7z"
+              dl_url = f"https://github.com/{repo_full}/releases/download/latest/{aname}"
+              notes_lines.append(f"| **{m['title_en']}** | `{aname}` | [Download 7z]({dl_url}) |")
+          notes_lines.extend([
+              "",
+              "> Remember to generate your own unique SMBIOS (`PlatformInfo -> Generic`) with GenSMBIOS before booting.",
+          ])
+          notes_file = Path("_dist") / "release_notes.md"
+          notes_file.write_text("\n".join(notes_lines) + "\n", encoding="utf-8")
+
+          def run_gh(cmd):
+              for attempt in range(1, 4):
+                  res = subprocess.run(cmd, capture_output=True, text=True)
+                  if res.returncode == 0:
+                      return
+                  print(f"gh retry {attempt}/3: {res.stderr.strip()}")
+                  if attempt == 3:
+                      raise RuntimeError(res.stderr)
+                  time.sleep(8 * attempt)
+
+          tag = "latest"
+          title = f"{display_name} — OpenCore 1.0.8 EFI Releases"
+          chk = subprocess.run(["gh", "release", "view", tag], capture_output=True, text=True)
+          if chk.returncode != 0:
+              run_gh(["gh", "release", "create", tag, *archive_paths, "--title", title, "--notes-file", str(notes_file)])
+          else:
+              run_gh(["gh", "release", "upload", tag, *archive_paths, "--clobber"])
+              run_gh(["gh", "release", "edit", tag, "--title", title, "--notes-file", str(notes_file)])
+          print(f"Published {len(archive_paths)} 7z archives to single release '{tag}'.")
+          PY

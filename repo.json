@@ -1,0 +1,64 @@
+{
+  "repo": "Lenovo-Legion-AMD-Hackintosh-EFI",
+  "org": "ocboot",
+  "platform": "AMD",
+  "device_type": "Laptop",
+  "display_name": "Lenovo Legion AMD",
+  "description": "OpenCore 1.0.8 Hackintosh EFI configurations for Lenovo Legion AMD (6 models) — https://ocboot.com",
+  "topics": [
+    "hackintosh",
+    "opencore",
+    "opencore-efi",
+    "efi",
+    "macos",
+    "ocboot",
+    "laptop",
+    "amd",
+    "lenovo",
+    "legion"
+  ],
+  "models": [
+    {
+      "rel": "笔记本/AMD/Lenovo/拯救者/R7000 2021",
+      "slug": "lenovo-legion-r7000-2021-efi",
+      "title_en": "Lenovo Legion R7000 2021 Ryzen",
+      "folder": "Lenovo-Legion-R7000-2021-Ryzen",
+      "version": "1.0.8"
+    },
+    {
+      "rel": "笔记本/AMD/Lenovo/拯救者/R7000P 2020 2021A Legion 5",
+      "slug": "lenovo-legion-r7000p-2020-2021a-efi",
+      "title_en": "Lenovo Legion R7000P Legion 5 2020 2021A",
+      "folder": "Lenovo-Legion-R7000P-Legion-5-2020-2021A",
+      "version": "1.0.8"
+    },
+    {
+      "rel": "笔记本/AMD/Lenovo/拯救者/R7000P 2021H Legion 5",
+      "slug": "lenovo-legion-r7000p-2021h-efi",
+      "title_en": "Lenovo Legion R7000P Legion 5 2020H",
+      "folder": "Lenovo-Legion-R7000P-Legion-5-2020H",
+      "version": "1.0.8"
+    },
+    {
+      "rel": "笔记本/AMD/Lenovo/拯救者/R9000K 2021H Legion 7 16ACHg6",
+      "slug": "lenovo-legion-r9000k-2021h-efi",
+      "title_en": "Lenovo Legion R9000K 2021H",
+      "folder": "Lenovo-Legion-R9000K-2021H",
+      "version": "1.0.8"
+    },
+    {
+      "rel": "笔记本/AMD/Lenovo/拯救者/R9000P 2021 Legion 5 Pro",
+      "slug": "lenovo-legion-r9000p-2021-efi",
+      "title_en": "Lenovo Legion R9000P 2021",
+      "folder": "Lenovo-Legion-R9000P-2021",
+      "version": "1.0.8"
+    },
+    {
+      "rel": "笔记本/AMD/Lenovo/拯救者/R9000X 2021R Legion S7 15ACH6",
+      "slug": "lenovo-legion-r9000x-2021r-efi",
+      "title_en": "Lenovo Legion R9000X 2021R Legion S7 15ACH6",
+      "folder": "Lenovo-Legion-R9000X-2021R-Legion-S7-15ACH6",
+      "version": "1.0.8"
+    }
+  ]
+}

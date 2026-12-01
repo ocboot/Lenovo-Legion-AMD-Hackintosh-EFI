@@ -1,0 +1,39 @@
+====================================================================
+                  Support OCBoot - Keep It Free & Updated
+====================================================================
+
+Every OpenCore EFI configuration on OCBoot (https://ocboot.com) is
+tested, organized, and maintained for free for the Hackintosh
+community.
+
+If this EFI saved you hours of troubleshooting or helped you get
+macOS running smoothly on your machine, consider buying me a coffee!
+Your support directly helps cover server hosting, domain renewal,
+and hardware testing costs.
+
+--------------------------------------------------------------------
+[ Ways to Donate ]
+--------------------------------------------------------------------
+
+• Buy Me a Coffee : https://buymeacoffee.com/ocboot
+• Ko-fi           : https://ko-fi.com/ocboot
+
+• BTC             : bc1p4fe6rfutp3lu7p36aw5l8ejgkk7xu2frhzrj4prpvwzhs9d3d2gs8jsddq
+• ETH             : 0x790f67a90d612465E540e7aa8a7a47670c21630E
+• SOL             : 2R4sMYt1eSnVGdXNBbBWKyWkjHxh17ryEySTsZfNn7kv
+
+(Please update the links above with your preferred donation methods.)
+
+--------------------------------------------------------------------
+[ Other Ways to Help ]
+--------------------------------------------------------------------
+
+• Star the repository on GitHub if it worked for your hardware.
+• Share https://ocboot.com with fellow Hackintosh enthusiasts.
+• Report hardware revisions or BIOS tips to help others.
+
+Thank you for your support!
+
+Website : https://ocboot.com
+GitHub  : https://github.com/ocboot
+====================================================================
