@@ -17,12 +17,12 @@
 
 ## Supported Models
 
-- **Lenovo Legion R7000 2021 Ryzen** — [EFI Download](https://github.com/ocboot/Lenovo-Legion-AMD-Hackintosh-EFI/releases/download/latest/Lenovo-Legion-R7000-2021-Ryzen-EFI.7z) · [Details](https://ocboot.com/lenovo-legion-r7000-2021-efi/)
-- **Lenovo Legion R7000P Legion 5 2020 2021A** — [EFI Download](https://github.com/ocboot/Lenovo-Legion-AMD-Hackintosh-EFI/releases/download/latest/Lenovo-Legion-R7000P-Legion-5-2020-2021A-EFI.7z) · [Details](https://ocboot.com/lenovo-legion-r7000p-2020-2021a-efi/)
-- **Lenovo Legion R7000P Legion 5 2020H** — [EFI Download](https://github.com/ocboot/Lenovo-Legion-AMD-Hackintosh-EFI/releases/download/latest/Lenovo-Legion-R7000P-Legion-5-2020H-EFI.7z) · [Details](https://ocboot.com/lenovo-legion-r7000p-2021h-efi/)
-- **Lenovo Legion R9000K 2021H** — [EFI Download](https://github.com/ocboot/Lenovo-Legion-AMD-Hackintosh-EFI/releases/download/latest/Lenovo-Legion-R9000K-2021H-EFI.7z) · [Details](https://ocboot.com/lenovo-legion-r9000k-2021h-efi/)
-- **Lenovo Legion R9000P 2021** — [EFI Download](https://github.com/ocboot/Lenovo-Legion-AMD-Hackintosh-EFI/releases/download/latest/Lenovo-Legion-R9000P-2021-EFI.7z) · [Details](https://ocboot.com/lenovo-legion-r9000p-2021-efi/)
-- **Lenovo Legion R9000X 2021R Legion S7 15ACH6** — [EFI Download](https://github.com/ocboot/Lenovo-Legion-AMD-Hackintosh-EFI/releases/download/latest/Lenovo-Legion-R9000X-2021R-Legion-S7-15ACH6-EFI.7z) · [Details](https://ocboot.com/lenovo-legion-r9000x-2021r-efi/)
+- **Lenovo Legion R7000 2021 Ryzen** — [EFI Download](https://github.com/ocboot/Lenovo-Legion-AMD-Hackintosh-EFI/releases/download/latest/Lenovo-Legion-R7000-2021-Ryzen-EFI.7z) · [Details](https://ocboot.com/lenovo-legion-r7000-2021-hackintosh-efi/)
+- **Lenovo Legion R7000P Legion 5 2020 2021A** — [EFI Download](https://github.com/ocboot/Lenovo-Legion-AMD-Hackintosh-EFI/releases/download/latest/Lenovo-Legion-R7000P-Legion-5-2020-2021A-EFI.7z) · [Details](https://ocboot.com/lenovo-legion-r7000p-2020-2021a-hackintosh-efi/)
+- **Lenovo Legion R7000P Legion 5 2020H** — [EFI Download](https://github.com/ocboot/Lenovo-Legion-AMD-Hackintosh-EFI/releases/download/latest/Lenovo-Legion-R7000P-Legion-5-2020H-EFI.7z) · [Details](https://ocboot.com/lenovo-legion-r7000p-2021h-hackintosh-efi/)
+- **Lenovo Legion R9000K 2021H** — [EFI Download](https://github.com/ocboot/Lenovo-Legion-AMD-Hackintosh-EFI/releases/download/latest/Lenovo-Legion-R9000K-2021H-EFI.7z) · [Details](https://ocboot.com/lenovo-legion-r9000k-2021h-hackintosh-efi/)
+- **Lenovo Legion R9000P 2021** — [EFI Download](https://github.com/ocboot/Lenovo-Legion-AMD-Hackintosh-EFI/releases/download/latest/Lenovo-Legion-R9000P-2021-EFI.7z) · [Details](https://ocboot.com/lenovo-legion-r9000p-2021-hackintosh-efi/)
+- **Lenovo Legion R9000X 2021R Legion S7 15ACH6** — [EFI Download](https://github.com/ocboot/Lenovo-Legion-AMD-Hackintosh-EFI/releases/download/latest/Lenovo-Legion-R9000X-2021R-Legion-S7-15ACH6-EFI.7z) · [Details](https://ocboot.com/lenovo-legion-r9000x-2021r-hackintosh-efi/)
 
 ## Installation Guide
 
