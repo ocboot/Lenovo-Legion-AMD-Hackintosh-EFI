@@ -4,7 +4,7 @@
   "platform": "AMD",
   "device_type": "Laptop",
   "display_name": "Lenovo Legion AMD",
-  "description": "OpenCore 1.0.8 Hackintosh EFI configurations for Lenovo Legion AMD (6 models) — https://ocboot.com",
+  "description": "OpenCore EFI configurations for Lenovo Legion AMD Hackintosh.",
   "topics": [
     "hackintosh",
     "opencore",
